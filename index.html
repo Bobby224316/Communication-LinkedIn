@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEV7N — Stratégie LinkedIn 3 Voix</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&display=swap');
+
+:root {
+  --black: #070707;
+  --card: #111111;
+  --card2: #171717;
+  --border: rgba(255,255,255,0.07);
+  --border-hi: rgba(255,255,255,0.13);
+  --white: #f0f0f0;
+  --dim: rgba(240,240,240,0.55);
+  --faint: rgba(240,240,240,0.22);
+  --red: #e02e2e;
+  --blue: #3468d8;
+  --david: #d97a28;
+  --benoit: #3468d8;
+  --vincent: #e02e2e;
+  --green: #27a869;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--black);color:var(--white);font-family:'Montserrat',sans-serif;font-size:14.5px;line-height:1.7;overflow-x:hidden;}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");background-size:256px;pointer-events:none;z-index:9998;}
+.halo{position:fixed;border-radius:50%;pointer-events:none;z-index:0;}
+.halo-r{width:560px;height:560px;background:radial-gradient(circle,rgba(224,46,46,0.10) 0%,transparent 70%);top:-100px;left:-120px;animation:ha 20s ease-in-out infinite alternate;}
+.halo-b{width:660px;height:660px;background:radial-gradient(circle,rgba(52,104,216,0.09) 0%,transparent 70%);bottom:-200px;right:-180px;animation:hb 26s ease-in-out infinite alternate;}
+.halo-o{width:440px;height:440px;background:radial-gradient(circle,rgba(217,122,40,0.06) 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);animation:hc 18s ease-in-out infinite alternate;}
+@keyframes ha{0%{transform:translate(0,0)}100%{transform:translate(55px,75px)}}
+@keyframes hb{0%{transform:translate(0,0)}100%{transform:translate(-65px,-55px)}}
+@keyframes hc{0%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-44%,-56%) scale(1.18)}}
+.wrap{max-width:1100px;margin:0 auto;padding:0 44px;position:relative;z-index:1;}
+section{padding:96px 0;border-top:1px solid var(--border);}
+section:first-of-type{border-top:none;}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--dim);background:rgba(255,255,255,0.04);border:1px solid var(--border-hi);padding:5px 14px;border-radius:2px;margin-bottom:28px;}
+.chip-dot{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 5px var(--red);}
+h1{font-size:clamp(44px,5.5vw,74px);font-weight:900;line-height:1.03;letter-spacing:-.035em;}
+h1 em{font-style:normal;color:var(--red);}
+h1 strong{font-style:normal;color:var(--blue);font-weight:900;}
+h2{font-size:clamp(24px,3vw,38px);font-weight:800;line-height:1.12;letter-spacing:-.025em;margin-bottom:14px;}
+.lead{font-size:16px;color:var(--dim);max-width:640px;line-height:1.8;margin-top:6px;}
+.rule{width:44px;height:2px;background:linear-gradient(90deg,var(--red),var(--blue));margin:20px 0 36px;}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .55s ease,transform .55s ease;}
+.rv.on{opacity:1;transform:none;}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:16px 44px;display:flex;justify-content:space-between;align-items:center;background:rgba(7,7,7,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);}
+.logo{font-size:20px;font-weight:900;letter-spacing:.01em;user-select:none;}
+.logo-ev{color:var(--blue);}
+.logo-7{color:var(--red);}
+.nav-tag{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);}
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;position:relative;overflow:hidden;}
+#hero::before{content:'3 VOIX';position:absolute;right:-20px;bottom:-60px;font-size:230px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.025);pointer-events:none;line-height:1;user-select:none;}
+.kicker{font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--red);display:flex;align-items:center;gap:12px;margin-bottom:26px;}
+.kicker::before{content:'';width:30px;height:1px;background:var(--red);}
+.hero-sub{font-size:clamp(15px,1.6vw,18px);color:var(--dim);max-width:580px;line-height:1.8;margin-top:26px;}
+.hero-box{margin-top:48px;padding:26px 30px;background:rgba(255,255,255,0.025);border-left:3px solid var(--red);max-width:600px;font-size:14px;color:var(--dim);line-height:1.8;}
+.hero-box strong{color:var(--white);font-weight:600;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px;}
+.card{background:var(--card);border:1px solid var(--border);padding:28px;transition:background .2s,border-color .2s;}
+.card:hover{background:var(--card2);border-color:var(--border-hi);}
+.card h3{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;}
+.card p{font-size:13.5px;color:var(--dim);line-height:1.75;}
+.card p strong{color:var(--white);font-weight:600;}
+.persons{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px;}
+.person{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:background .2s,border-color .2s;}
+.person:hover{background:var(--card2);border-color:var(--border-hi);}
+.person-top{padding:28px 26px 22px;border-bottom:1px solid var(--border);}
+.person-bar{display:block;width:28px;height:3px;border-radius:1px;margin-bottom:16px;}
+.person-name{font-size:20px;font-weight:900;letter-spacing:-.02em;margin-bottom:4px;}
+.person-role{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);}
+.person-body{padding:22px 26px;}
+.pl{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;margin-top:16px;}
+.pl:first-child{margin-top:0;}
+.person-body p,.person-body ul{font-size:13px;color:var(--dim);line-height:1.72;}
+.person-body ul{list-style:none;padding:0;}
+.person-body ul li{padding:3px 0 3px 14px;position:relative;}
+.person-body ul li::before{content:'–';position:absolute;left:0;color:var(--faint);}
+.dont{color:rgba(224,46,46,.55)!important;font-size:12.5px!important;}
+.coord-list{display:flex;flex-direction:column;gap:2px;margin-top:40px;}
+.coord-item{background:var(--card);border:1px solid var(--border);padding:22px 28px;display:flex;gap:20px;align-items:flex-start;transition:background .2s;}
+.coord-item:hover{background:var(--card2);}
+.coord-n{font-size:26px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.1);line-height:1;flex-shrink:0;width:34px;text-align:center;padding-top:2px;}
+.coord-item p{font-size:13.5px;color:var(--dim);line-height:1.72;}
+.coord-item p strong{color:var(--white);font-weight:600;}
+.phases{display:flex;flex-direction:column;gap:2px;margin-top:40px;}
+.phase{background:var(--card);border:1px solid var(--border);display:grid;grid-template-columns:190px 1fr 1fr;overflow:hidden;transition:border-color .2s;}
+.phase:hover{border-color:var(--border-hi);}
+.ph-left{padding:30px 26px;border-right:1px solid var(--border);display:flex;flex-direction:column;}
+.ph-num{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;opacity:.35;margin-bottom:8px;}
+.ph-name{font-size:18px;font-weight:900;letter-spacing:-.02em;line-height:1.15;margin-bottom:10px;}
+.ph-reveal{margin-top:auto;display:flex;align-items:center;gap:8px;}
+.rv-label{font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+.rv-bar{flex:1;height:3px;background:rgba(255,255,255,0.06);border-radius:2px;max-width:70px;overflow:hidden;}
+.rv-fill{height:100%;border-radius:2px;transition:width .9s ease;}
+.ph-col{padding:30px 24px;border-right:1px solid var(--border);}
+.ph-col:last-child{border-right:none;}
+.ph-meta{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin-bottom:10px;}
+.ph-col p{font-size:13px;color:var(--dim);line-height:1.72;}
+.ph-col p+p{margin-top:10px;}
+.stag{display:inline-block;margin-top:12px;font-size:11px;font-weight:700;padding:4px 12px;border-radius:2px;letter-spacing:.04em;}
+.no{font-size:12px;color:rgba(224,46,46,.55);margin-top:10px!important;}
+.cal{display:flex;flex-direction:column;gap:2px;margin-top:40px;}
+.wk-hd{padding:14px 18px;background:rgba(255,255,255,0.03);border:1px solid var(--border);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);display:flex;align-items:center;gap:12px;}
+.wk-hd::after{content:'';flex:1;height:1px;background:var(--border);}
+.cal-row{background:var(--card);border:1px solid var(--border);display:grid;grid-template-columns:90px 120px 1fr 1fr 1fr;overflow:hidden;transition:background .2s;}
+.cal-row:hover{background:var(--card2);}
+.cc{padding:16px 16px;border-right:1px solid var(--border);font-size:12.5px;}
+.cc:last-child{border-right:none;}
+.cl{font-size:9px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--faint);margin-bottom:5px;}
+.ca{font-size:13px;font-weight:800;}
+.cc p{color:var(--dim);line-height:1.6;}
+
+/* ─── POSTS ─── */
+.posts-tl{display:flex;flex-direction:column;gap:3px;margin-top:48px;}
+.wk-sep{padding:16px 22px;background:rgba(255,255,255,0.025);border:1px solid var(--border);display:flex;align-items:center;gap:14px;}
+.wk-sep-lbl{font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--faint);}
+.wk-sep-ph{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:3px 10px;border-radius:2px;}
+.wk-sep::after{content:'';flex:1;height:1px;background:var(--border);}
+.post-card{background:var(--card);border:1px solid var(--border);overflow:hidden;transition:border-color .2s;}
+.post-card:hover{border-color:var(--border-hi);}
+.post-hdr{display:grid;grid-template-columns:80px 140px 130px 1fr auto;align-items:center;border-bottom:1px solid var(--border);}
+.phc{padding:14px 18px;border-right:1px solid var(--border);font-size:11px;}
+.phc:last-child{border-right:none;}
+.phc-lbl{font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--faint);margin-bottom:4px;}
+.post-num{font-size:22px;font-weight:900;color:transparent;-webkit-text-stroke:1px rgba(255,255,255,0.15);line-height:1;}
+.post-an{font-size:13px;font-weight:800;}
+.post-ar{font-size:10px;color:var(--faint);margin-top:2px;}
+.post-day{font-size:13px;font-weight:600;color:var(--white);}
+.post-angle-txt{font-size:12.5px;color:var(--dim);line-height:1.55;}
+.copy-btn{margin:10px 14px;padding:6px 14px;background:rgba(255,255,255,0.04);border:1px solid var(--border-hi);border-radius:2px;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);cursor:pointer;font-family:'Montserrat',sans-serif;transition:color .2s,background .2s,border-color .2s;white-space:nowrap;}
+.copy-btn:hover{color:var(--white);background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,.25);}
+.copy-btn.copied{color:var(--green);border-color:rgba(39,168,105,.4);}
+.post-body{display:grid;grid-template-columns:1fr 340px;gap:0;}
+.li-mock{padding:24px 28px;border-right:1px solid var(--border);}
+.li-hd{display:flex;gap:10px;align-items:flex-start;margin-bottom:14px;}
+.li-av{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px;color:#fff;flex-shrink:0;}
+.li-nm{font-size:13px;font-weight:700;color:#ddd;font-family:-apple-system,'Helvetica Neue',sans-serif;}
+.li-ti{font-size:11px;color:#666;margin-top:2px;font-family:-apple-system,'Helvetica Neue',sans-serif;}
+.li-tm{font-size:11px;color:#555;margin-top:1px;font-family:-apple-system,'Helvetica Neue',sans-serif;}
+.li-txt{font-size:13.5px;color:#ccc;line-height:1.72;white-space:pre-line;font-family:-apple-system,'Helvetica Neue',sans-serif;}
+.li-txt strong{color:#e8e8e8;font-weight:600;}
+.li-ft{margin-top:14px;padding-top:10px;border-top:1px solid rgba(255,255,255,0.05);display:flex;gap:10px;font-size:11px;color:#555;font-family:-apple-system,'Helvetica Neue',sans-serif;}
+.pi{padding:24px 24px;display:flex;flex-direction:column;gap:0;}
+.pi-b{margin-bottom:18px;}
+.pi-b:last-child{margin-bottom:0;}
+.pi-lbl{font-size:9px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);margin-bottom:7px;}
+.pi-txt{font-size:12.5px;color:var(--dim);line-height:1.65;}
+.pi-txt strong{color:var(--white);font-weight:600;}
+.pi-av{font-size:12px;color:rgba(224,46,46,.5);line-height:1.6;}
+
+.arc{display:flex;align-items:stretch;gap:0;margin-top:48px;overflow-x:auto;}
+.arc-s{flex:1;min-width:140px;padding:28px 16px;background:var(--card);border:1px solid var(--border);border-right:none;text-align:center;position:relative;transition:background .2s;}
+.arc-s:last-child{border-right:1px solid var(--border);}
+.arc-s:hover{background:var(--card2);}
+.arc-s::after{content:'›';position:absolute;right:-11px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--faint);z-index:2;}
+.arc-s:last-child::after{display:none;}
+.arc-em{font-size:22px;margin-bottom:10px;display:block;}
+.arc-l{font-size:12px;font-weight:700;color:var(--white);margin-bottom:5px;}
+.arc-d{font-size:11.5px;color:var(--dim);line-height:1.6;}
+.ben-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:40px;}
+.ben{background:var(--card);border:1px solid var(--border);padding:24px 22px;transition:background .2s,border-color .2s;}
+.ben:hover{background:var(--card2);border-color:var(--border-hi);}
+.ben-icon{font-size:20px;margin-bottom:12px;display:block;}
+.ben-title{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px;}
+.ben p{font-size:12.5px;color:var(--dim);line-height:1.72;}
+.vig-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:40px;}
+.vig{background:var(--card);border:1px solid var(--border);padding:22px 24px;display:flex;gap:14px;align-items:flex-start;transition:background .2s;}
+.vig:hover{background:var(--card2);}
+.vig-x{color:var(--red);font-size:14px;flex-shrink:0;margin-top:1px;font-weight:700;}
+.vig p{font-size:13px;color:var(--dim);line-height:1.7;}
+.vig p strong{color:var(--white);font-weight:600;}
+#conclusion{text-align:center;position:relative;overflow:hidden;}
+#conclusion::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:700px;height:280px;background:radial-gradient(ellipse,rgba(224,46,46,0.06) 0%,transparent 70%);pointer-events:none;}
+.cq{font-size:clamp(16px,2.2vw,23px);font-weight:600;line-height:1.55;max-width:740px;margin:0 auto 16px;letter-spacing:-.01em;}
+.cq em{font-style:normal;background:linear-gradient(90deg,var(--red),var(--blue));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.cs{font-size:14px;color:var(--dim);max-width:520px;margin:0 auto 40px;line-height:1.8;}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border:1px solid var(--border-hi);padding:12px 22px;border-radius:2px;text-decoration:none;background:none;cursor:pointer;font-family:'Montserrat',sans-serif;transition:color .2s,border-color .2s,background .2s;}
+.btn:hover{color:var(--white);border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.04);}
+.doc-note{margin-top:52px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);}
+
+@media(max-width:960px){
+  .wrap{padding:0 20px;}nav{padding:14px 20px;}
+  .persons,.ben-grid{grid-template-columns:1fr;}
+  .grid2,.vig-grid{grid-template-columns:1fr;}
+  .phase{grid-template-columns:1fr;}
+  .ph-left{border-right:none;border-bottom:1px solid var(--border);}
+  .ph-col{border-right:none;border-bottom:1px solid var(--border);}
+  .ph-col:last-child{border-bottom:none;}
+  .cal-row{grid-template-columns:1fr 1fr;}
+  .arc{flex-wrap:wrap;}.arc-s::after{display:none;}
+  .post-hdr{grid-template-columns:60px 1fr auto;}
+  .phc.hm{display:none;}
+  .post-body{grid-template-columns:1fr;}
+  .li-mock{border-right:none;border-bottom:1px solid var(--border);}
+}
+</style>
+</head>
+<body>
+<div class="halo halo-r"></div>
+<div class="halo halo-b"></div>
+<div class="halo halo-o"></div>
+
+<nav>
+  <div class="logo">S<span class="logo-ev">EV</span><span class="logo-7">7</span>N</div>
+  <span class="nav-tag">Stratégie éditoriale LinkedIn — 3 voix — Usage interne</span>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wrap">
+    <p class="kicker">Document de travail — Associés SEV7N</p>
+    <h1>Trois voix.<br>Une <em>lecture</em>.<br>Un <strong>terrain</strong> à occuper.</h1>
+    <p class="hero-sub">David, Benoît, Vincent — trois rôles distincts, trois angles complémentaires. Une séquence de 8 posts rédigés, prêts à copier-coller, répartis sur 4 semaines.</p>
+    <div class="hero-box">
+      <strong>Ce que ce document contient :</strong> la stratégie, les territoires éditoriaux, les règles de coordination, la séquence en 4 phases, le calendrier — et les <strong>8 posts finalisés, prêts à publier</strong>, avec jour et semaine recommandés pour chacun.
+    </div>
+  </div>
+</section>
+
+<!-- POURQUOI 3 -->
+<section id="why" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 1</div>
+    <h2>Pourquoi une prise de parole à trois</h2>
+    <div class="rule"></div>
+    <p class="lead">Une seule voix peut sembler cohérente. Trois voix qui se complètent semblent réelles.</p>
+    <div class="grid2">
+      <div class="card"><h3>Crédibilité renforcée</h3><p>Quand trois personnes avec des fonctions différentes parlent du même problème depuis des angles différents, <strong>le lecteur perçoit une organisation qui existe vraiment</strong> — pas un pitch fabriqué.</p></div>
+      <div class="card"><h3>Couverture sans répétition</h3><p>David voit le terrain. Benoît articule la lecture structurelle. Vincent ancre dans l'opérationnel. <strong>Ensemble, ils couvrent le problème sous toutes ses dimensions</strong> — sans jamais se répéter.</p></div>
+      <div class="card"><h3>Impression de construction réelle</h3><p>Une communication à trois voix ressemble à une équipe qui pense, qui teste, qui progresse. <strong>Le lecteur a l'impression d'assister à quelque chose qui se construit</strong> — pas à une annonce préparée.</p></div>
+      <div class="card"><h3>Réseau triplé sans effort artificiel</h3><p>Chaque associé parle à son propre réseau. David aux profils business, Benoît aux COMEX et DG, Vincent aux DSI. <strong>La même séquence touche trois audiences complémentaires</strong> sans ciblage publicitaire.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 TERRITOIRES -->
+<section id="territoires" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 2</div>
+    <h2>Les trois territoires d'expression</h2>
+    <div class="rule"></div>
+    <p class="lead">Ce qui définit le rôle de chacun, ce n'est pas ce qu'il sait — c'est ce qu'il peut dire de façon crédible depuis sa position réelle.</p>
+    <div class="persons">
+      <div class="person">
+        <div class="person-top"><span class="person-bar" style="background:var(--david);"></span><div class="person-name" style="color:var(--david);">David G.</div><div class="person-role">Dir. commercial &amp; partenaires</div></div>
+        <div class="person-body">
+          <div class="pl">Posture</div><p>Proche du terrain. Il parle depuis les conversations réelles, pas depuis une théorie.</p>
+          <div class="pl">Sujets légitimes</div><ul><li>Les écarts entre reporting et réalité terrain</li><li>Ce que les dirigeants disent vraiment quand on creuse</li><li>Les frustrations récurrentes dans les organisations</li><li>La difficulté à aligner plusieurs interlocuteurs</li></ul>
+          <div class="pl">Ce qu'il ne fait pas</div><p class="dont">Pas de promesse produit. Pas de ton vendeur. Pas d'annonce prématurée.</p>
+          <div class="pl">Bénéfice dans la séquence</div><p>Il crée la <strong style="color:var(--david);">reconnaissance immédiate</strong>. Le lecteur pense : "quelqu'un voit ce que je vis."</p>
+        </div>
+      </div>
+      <div class="person">
+        <div class="person-top"><span class="person-bar" style="background:var(--benoit);"></span><div class="person-name" style="color:var(--benoit);">Benoît D.</div><div class="person-role">Directeur général</div></div>
+        <div class="person-body">
+          <div class="pl">Posture</div><p>Hauteur de vue. Capable de nommer les impasses structurelles que d'autres ressentent sans savoir les formuler.</p>
+          <div class="pl">Sujets légitimes</div><ul><li>Pourquoi certains problèmes persistent malgré les investissements</li><li>Les limites des modèles de gouvernance actuels</li><li>Ce que "piloter une organisation" veut vraiment dire</li><li>La différence entre un bon outil et un bon équipier</li></ul>
+          <div class="pl">Ce qu'il ne fait pas</div><p class="dont">Pas de lyrisme creux. Pas de vision "2030". Pas de discours théorique déconnecté.</p>
+          <div class="pl">Bénéfice dans la séquence</div><p>Il donne le <strong style="color:var(--benoit);">cadre de lecture</strong>. Le lecteur comprend pourquoi le problème résiste — pas juste qu'il existe.</p>
+        </div>
+      </div>
+      <div class="person">
+        <div class="person-top"><span class="person-bar" style="background:var(--vincent);"></span><div class="person-name" style="color:var(--vincent);">Vincent S.</div><div class="person-role">DSI</div></div>
+        <div class="person-body">
+          <div class="pl">Posture</div><p>Ancrage opérationnel fort. Légitimité technique exprimée avec des mots simples. Le quotidien d'un DSI, sans effet de posture.</p>
+          <div class="pl">Sujets légitimes</div><ul><li>Les arbitrages réels face à un COMEX</li><li>Pourquoi l'information existe mais n'est pas exploitable</li><li>Ce que les équipes IT vivent quand les projets changent</li><li>La dette de cohérence dans les systèmes</li></ul>
+          <div class="pl">Ce qu'il ne fait pas</div><p class="dont">Pas de jargon technique. Pas d'effet "expert qui explique". Pas de DSI-vs-métier.</p>
+          <div class="pl">Bénéfice dans la séquence</div><p>Il donne la <strong style="color:var(--vincent);">preuve opérationnelle</strong>. Le lecteur comprend que le sujet est maîtrisé — pas théorisé.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COORDINATION -->
+<section id="coordination" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 3</div>
+    <h2>Principes de coordination</h2>
+    <div class="rule"></div>
+    <p class="lead">Trois personnes qui publient sans coordination créent du bruit. Trois personnes coordonnées créent une narrative.</p>
+    <div class="coord-list">
+      <div class="coord-item"><div class="coord-n">1</div><p><strong>Jamais le même jour sur le même sujet.</strong> Les publications sont espacées de 2 à 3 jours minimum. Si David publie sur un thème, les deux autres n'écrivent pas sur la même chose cette semaine-là.</p></div>
+      <div class="coord-item"><div class="coord-n">2</div><p><strong>Des échos, pas des doublons.</strong> Si David observe un problème terrain, Benoît peut en donner la lecture structurelle la semaine suivante — sans le citer. Le lecteur fait le lien lui-même.</p></div>
+      <div class="coord-item"><div class="coord-n">3</div><p><strong>Chaque post avance la compréhension.</strong> Un post doit apporter quelque chose que les précédents n'avaient pas dit. S'il reformule seulement, il ne publie pas.</p></div>
+      <div class="coord-item"><div class="coord-n">4</div><p><strong>Alterner vision, terrain, opérationnel.</strong> Le rythme : terrain → structurel → opérationnel → terrain. Personne ne publie deux fois la même semaine.</p></div>
+      <div class="coord-item"><div class="coord-n">5</div><p><strong>Répondre aux commentaires significatifs.</strong> Un prospect qui commente et à qui personne ne répond tire de mauvaises conclusions. Les réponses font partie intégrante de la séquence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SÉQUENCEMENT -->
+<section id="sequence" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 4</div>
+    <h2>Séquencement en 4 phases</h2>
+    <div class="rule"></div>
+    <p class="lead">Chaque phase a une fonction précise. L'ordre construit progressivement l'intérêt et la confiance.</p>
+    <div class="phases">
+      <div class="phase">
+        <div class="ph-left" style="border-left:3px solid var(--david);"><div class="ph-num">Phase 01</div><div class="ph-name" style="color:var(--david);">Friction</div><p style="font-size:12px;color:var(--dim);line-height:1.6;margin-top:6px;">Faire reconnaître un malaise. Rien d'autre.</p><div class="ph-reveal"><span class="rv-label">Révélation</span><div class="rv-bar"><div class="rv-fill" style="width:10%;background:var(--david);"></div></div><span style="font-size:9px;color:var(--faint);">10%</span></div></div>
+        <div class="ph-col"><div class="ph-meta">Qui parle</div><p><strong style="color:var(--white);">David ouvre (S1 mardi).</strong> Vincent complète depuis l'opérationnel (S1 jeudi). Benoît observe.</p><span class="stag" style="background:rgba(217,122,40,0.1);color:var(--david);border:1px solid rgba(217,122,40,0.25);">David → Vincent</span></div>
+        <div class="ph-col"><div class="ph-meta">Effet / À éviter</div><p>Le lecteur se reconnaît. Il suit sans encore savoir pourquoi.</p><p class="no">Pas de solution, pas de SEV7N, pas de promesse.</p></div>
+      </div>
+      <div class="phase">
+        <div class="ph-left" style="border-left:3px solid var(--benoit);"><div class="ph-num">Phase 02</div><div class="ph-name" style="color:var(--benoit);">Reformulation</div><p style="font-size:12px;color:var(--dim);line-height:1.6;margin-top:6px;">Donner un cadre de lecture différent au problème.</p><div class="ph-reveal"><span class="rv-label">Révélation</span><div class="rv-bar"><div class="rv-fill" style="width:30%;background:var(--benoit);"></div></div><span style="font-size:9px;color:var(--faint);">30%</span></div></div>
+        <div class="ph-col"><div class="ph-meta">Qui parle</div><p><strong style="color:var(--white);">Benoît ouvre (S2 lundi).</strong> David complète depuis le terrain (S2 jeudi). Vincent en retrait.</p><span class="stag" style="background:rgba(52,104,216,0.1);color:var(--benoit);border:1px solid rgba(52,104,216,0.25);">Benoît → David</span></div>
+        <div class="ph-col"><div class="ph-meta">Effet / À éviter</div><p>Le lecteur voit le problème sous un angle nouveau. Intérêt intellectuel.</p><p class="no">Pas d'aller vers la solution, pas de ton "conférence".</p></div>
+      </div>
+      <div class="phase">
+        <div class="ph-left" style="border-left:3px solid var(--vincent);"><div class="ph-num">Phase 03</div><div class="ph-name" style="color:var(--vincent);">Émergence</div><p style="font-size:12px;color:var(--dim);line-height:1.6;margin-top:6px;">Faire apparaître l'idée d'équipier. SEV7N nommé.</p><div class="ph-reveal"><span class="rv-label">Révélation</span><div class="rv-bar"><div class="rv-fill" style="width:62%;background:var(--vincent);"></div></div><span style="font-size:9px;color:var(--faint);">62%</span></div></div>
+        <div class="ph-col"><div class="ph-meta">Qui parle</div><p><strong style="color:var(--white);">Vincent ouvre (S3 mardi).</strong> Benoît nomme le concept et SEV7N (S3 jeudi).</p><span class="stag" style="background:rgba(224,46,46,0.1);color:var(--vincent);border:1px solid rgba(224,46,46,0.25);">Vincent → Benoît</span></div>
+        <div class="ph-col"><div class="ph-meta">Effet / À éviter</div><p>Le mot "équipier" s'ancre. Premiers messages privés spontanés.</p><p class="no">Pas de pitch produit, pas de landing page partagée.</p></div>
+      </div>
+      <div class="phase">
+        <div class="ph-left" style="border-left:3px solid var(--green);"><div class="ph-num">Phase 04</div><div class="ph-name" style="color:var(--green);">Invitation</div><p style="font-size:12px;color:var(--dim);line-height:1.6;margin-top:6px;">Rendre la prise de contact naturelle et désirable.</p><div class="ph-reveal"><span class="rv-label">Révélation</span><div class="rv-bar"><div class="rv-fill" style="width:85%;background:var(--green);"></div></div><span style="font-size:9px;color:var(--faint);">85%</span></div></div>
+        <div class="ph-col"><div class="ph-meta">Qui parle</div><p><strong style="color:var(--white);">David invite (S4 mardi).</strong> Vincent invite en DSI-à-DSI (S4 jeudi). Benoît disponible pour les réponses.</p><span class="stag" style="background:rgba(39,168,105,0.1);color:var(--green);border:1px solid rgba(39,168,105,0.3);">David → Vincent</span></div>
+        <div class="ph-col"><div class="ph-meta">Effet / À éviter</div><p>Contacts qualifiés entrants. Pipeline pré-chauffé.</p><p class="no">Pas de call to action commercial, pas de deck public.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALENDRIER -->
+<section id="calendrier" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 5</div>
+    <h2>Calendrier éditorial</h2>
+    <div class="rule"></div>
+    <p class="lead">8 posts sur 4 semaines. Rythme réaliste, progression lisible, aucune saturation.</p>
+    <div class="cal">
+      <div class="wk-hd">Semaine 1 — Phase 1 : Friction</div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Mardi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--david);">David G.</div></div><div class="cc"><div class="cl">Angle</div><p>L'écart entre le reporting et la réalité terrain</p></div><div class="cc"><div class="cl">Intention</div><p>Formuler un problème que les décideurs vivent sans savoir l'exprimer ainsi</p></div><div class="cc"><div class="cl">Effet</div><p>Reconnaissance immédiate, premiers commentaires cible business / direction</p></div></div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Jeudi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--vincent);">Vincent S.</div></div><div class="cc"><div class="cl">Angle</div><p>Les données existent mais ne racontent pas la même histoire</p></div><div class="cc"><div class="cl">Intention</div><p>Ancrer la friction dans la réalité DSI/Data — audience différente de David</p></div><div class="cc"><div class="cl">Effet</div><p>Identification forte cible IT/DSI. Deux voix, même problème, zéro répétition</p></div></div>
+      <div class="wk-hd">Semaine 2 — Phase 2 : Reformulation</div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Lundi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--benoit);">Benoît D.</div></div><div class="cc"><div class="cl">Angle</div><p>Ce n'est pas un problème d'outil — c'est l'absence de continuité</p></div><div class="cc"><div class="cl">Intention</div><p>Lecture structurelle : le problème est profond, pas réglable par un dashboard de plus</p></div><div class="cc"><div class="cl">Effet</div><p>Le lecteur comprend que le problème résiste. Intérêt intellectuel fort</p></div></div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Jeudi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--david);">David G.</div></div><div class="cc"><div class="cl">Angle</div><p>Ce que les dirigeants disent vraiment quand on creuse — sans le filtre</p></div><div class="cc"><div class="cl">Intention</div><p>Valider la lecture de Benoît par des preuves terrain — sans le citer</p></div><div class="cc"><div class="cl">Effet</div><p>Le lecteur qui suit les deux fait le lien. Crédibilité collective renforcée</p></div></div>
+      <div class="wk-hd">Semaine 3 — Phase 3 : Émergence du concept</div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Mardi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--vincent);">Vincent S.</div></div><div class="cc"><div class="cl">Angle</div><p>Ce qui manque entre la donnée et la décision — pas un outil, autre chose</p></div><div class="cc"><div class="cl">Intention</div><p>Introduire les attributs d'un équipier sans encore le nommer</p></div><div class="cc"><div class="cl">Effet</div><p>Premiers "vous travaillez sur quelque chose ?" en commentaire</p></div></div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Jeudi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--benoit);">Benoît D.</div></div><div class="cc"><div class="cl">Angle</div><p>Pourquoi on a choisi "équipier" — SEV7N nommé pour la première fois</p></div><div class="cc"><div class="cl">Intention</div><p>Nommer sobrement SEV7N et le concept — sans pitch</p></div><div class="cc"><div class="cl">Effet</div><p>Mémorisation du mot. Premiers messages privés spontanés</p></div></div>
+      <div class="wk-hd">Semaine 4 — Phase 4 : Invitation à l'échange</div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Mardi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--david);">David G.</div></div><div class="cc"><div class="cl">Angle</div><p>On cherche des organisations qui pilotent vraiment — invitation directe</p></div><div class="cc"><div class="cl">Intention</div><p>Boucler la séquence narrative, qualifier les contacts entrants</p></div><div class="cc"><div class="cl">Effet</div><p>Pipeline naissant. Premiers rendez-vous contextualisés par la séquence</p></div></div>
+      <div class="cal-row"><div class="cc"><div class="cl">Jour</div><p>Jeudi</p></div><div class="cc"><div class="cl">Auteur</div><div class="ca" style="color:var(--vincent);">Vincent S.</div></div><div class="cc"><div class="cl">Angle</div><p>Invitation DSI-à-DSI — sobre, directe, pair à pair</p></div><div class="cc"><div class="cl">Intention</div><p>Ouvrir un canal direct avec la cible DSI sans intermédiaire commercial</p></div><div class="cc"><div class="cl">Effet</div><p>Contacts DSI entrants qualifiés. Conversation qui commence à mi-chemin</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 POSTS PRÊTS À PUBLIER -->
+<section id="posts" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 6</div>
+    <h2>Les 8 posts — prêts à publier</h2>
+    <div class="rule"></div>
+    <p class="lead">Chaque post est rédigé, finalisé, attribué. Copiez le texte directement dans LinkedIn. Ne pas intervertir les auteurs — le ton est calibré pour chacun.</p>
+
+    <div class="posts-tl">
+
+<!-- ── S1 ── -->
+<div class="wk-sep"><span class="wk-sep-lbl">Semaine 1</span><span class="wk-sep-ph" style="background:rgba(217,122,40,0.1);color:var(--david);border:1px solid rgba(217,122,40,0.25);">Phase 1 — Friction</span></div>
+
+<!-- POST 1 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">01</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--david);">David G.</div><div class="post-ar">Dir. commercial</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 1 — Mardi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">L'écart entre ce que le reporting montre et ce que les dirigeants vivent vraiment</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p1')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#3e1f00,#7a4010);">DG</div><div><div class="li-nm">David G.</div><div class="li-ti">Directeur commercial &amp; partenaires</div><div class="li-tm">Mardi · 🌍</div></div></div>
+      <div class="li-txt" id="p1">J'ai eu la même conversation trois fois ce mois-ci.
+
+Trois profils différents — un directeur de programme, un DAF, un DG de BU.
+
+Question posée à chacun : "comment vous savez où vous en êtes, vraiment ?"
+
+Les trois m'ont répondu la même chose avec des mots différents.
+
+Ils ne savent pas exactement. Ou plutôt : ils savent que ce qu'on leur remonte n'est pas tout à fait juste.
+
+<strong>Ce n'est pas un problème d'honnêteté. C'est un problème de système.</strong>
+
+L'information circule, se fragmente, se réinterprète à chaque niveau. Ce que j'entends dans ces conversations, c'est une forme de fatigue tranquille.
+
+On fait avec. Mais ça use.
+
+Vous avez déjà vécu ça ?</div>
+      <div class="li-ft"><span>👍💡❤️</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Créer de la reconnaissance immédiate chez la cible (DAF, DG, directeur programme). Un seul objectif : que le lecteur se dise "c'est exactement ce que je vis."</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt">Commentaires de validation, likes discrets, premières connexions. Le lecteur commence à suivre David sans encore savoir pourquoi.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">"Fatigue tranquille" est volontaire — ne pas remplacer. Aucune mention de SEV7N ni de solution à ce stade.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- POST 2 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">02</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--vincent);">Vincent S.</div><div class="post-ar">DSI</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 1 — Jeudi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Les données existent — mais elles ne parlent pas le même langage selon qui les consulte</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p2')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#3a0808,#6e1212);">VS</div><div><div class="li-nm">Vincent S.</div><div class="li-ti">DSI · Systèmes d'information</div><div class="li-tm">Jeudi · 🌍</div></div></div>
+      <div class="li-txt" id="p2">Dans la plupart des organisations que je connais, les données existent.
+
+Elles sont là. Quelque part.
+
+Dans des bases, des fichiers, des exports, des outils métiers.
+
+<strong>Le problème n'est pas leur existence. C'est qu'elles ne racontent pas la même histoire selon qui les consulte.</strong>
+
+Le DAF a sa version. La DSI a la sienne. La direction de projet en a une troisième.
+
+Chacun a raison depuis son angle. Et pourtant aucune version ne coïncide vraiment.
+
+On finit par passer du temps à réconcilier. Moins à analyser.
+
+Et quand une décision est prise, on n'est jamais vraiment sûrs sur quelle réalité elle repose.
+
+Vous reconnaissez ?</div>
+      <div class="li-ft"><span>💡👍🔥</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Toucher une audience DSI/Data/technique différente de celle de David. Même problème, angle différent — zéro répétition perçue par le lecteur.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt">Identification forte cible IT/Data. "Réconcilier avant d'analyser" est une formulation qui restera — elle sera utile dans les phases suivantes.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">Le rythme en phrases courtes est volontaire — il mime la façon dont le problème est vécu. Ne pas l'allonger.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── S2 ── -->
+<div class="wk-sep"><span class="wk-sep-lbl">Semaine 2</span><span class="wk-sep-ph" style="background:rgba(52,104,216,0.1);color:var(--benoit);border:1px solid rgba(52,104,216,0.3);">Phase 2 — Reformulation</span></div>
+
+<!-- POST 3 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">03</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--benoit);">Benoît D.</div><div class="post-ar">Dir. général</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 2 — Lundi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Ce n'est pas un problème d'outil — c'est l'absence de continuité dans le traitement de l'information</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p3')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#061228,#0e2456);">BD</div><div><div class="li-nm">Benoît D.</div><div class="li-ti">Directeur général · Organisation &amp; Stratégie</div><div class="li-tm">Lundi · 🌍</div></div></div>
+      <div class="li-txt" id="p3">On a longtemps pensé que le problème des organisations, c'était un manque d'information.
+
+Alors on a investi dans des tableaux de bord, des outils de reporting, des plateformes de données.
+
+Le problème n'a pas disparu.
+
+Parce que le vrai problème n'a jamais été la quantité d'information disponible.
+
+<strong>C'est l'absence de continuité dans son traitement.</strong>
+
+Entre la donnée et la décision, il y a un espace que personne ne tient vraiment.
+
+Pas d'outil. Pas de rôle clair. Pas de responsabilité définie.
+
+Chacun fait sa partie correctement, en bonne foi.
+
+Mais la cohérence d'ensemble, elle, n'appartient à personne.
+
+C'est là que se jouent la plupart des dérives — pas dans les données elles-mêmes.</div>
+      <div class="li-ft"><span>💡🔥👍</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Reformuler le problème installé par David et Vincent depuis un angle structurel. Montrer que le problème est profond — pas réglable par un nouvel outil.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt"><strong>"La cohérence d'ensemble n'appartient à personne"</strong> est la phrase-clé de toute la séquence. Elle prépare la notion d'équipier sans l'énoncer encore.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">Ne pas ajouter "c'est pour ça qu'on a créé SEV7N". Trop tôt. La solution vient en Phase 3, jeudi S3.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- POST 4 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">04</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--david);">David G.</div><div class="post-ar">Dir. commercial</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 2 — Jeudi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Ce que les dirigeants disent vraiment quand on creuse — sans le filtre du reporting</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p4')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#3e1f00,#7a4010);">DG</div><div><div class="li-nm">David G.</div><div class="li-ti">Directeur commercial &amp; partenaires</div><div class="li-tm">Jeudi · 🌍</div></div></div>
+      <div class="li-txt" id="p4">Quand je demande à un dirigeant ce qui le préoccupe vraiment dans le pilotage de son organisation, il y a toujours un moment.
+
+Un moment où il sort du discours officiel.
+
+Ce que j'entends alors, c'est rarement "on manque de données" ou "on n'a pas les bons outils".
+
+Ce que j'entends, c'est plutôt ça :
+
+<strong>"Je ne sais jamais si ce qu'on m'a présenté et ce qu'on est en train de faire, c'est vraiment la même chose."</strong>
+
+Cette phrase, je l'ai entendue dans des formes variées — dans des PME de 200 personnes comme dans des groupes de plusieurs milliers.
+
+Ce n'est pas une question de taille. Ce n'est pas une question de maturité digitale.
+
+C'est une question de cohérence. Et de continuité.
+
+Deux choses que nos organisations ont du mal à tenir dans le temps.</div>
+      <div class="li-ft"><span>💡👍❤️</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Valider par le terrain la lecture structurelle de Benoît (post 3). Sans le citer, sans reformuler ses mots — juste la preuve terrain de ce qu'il a décrit.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt">Le lecteur qui suit les deux fait le lien. Les mots "cohérence" et "continuité" font écho — l'écho est volontaire et discret.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">La citation entre guillemets doit rester telle quelle — elle sonne vraie parce qu'elle l'est. Ne pas la polir davantage.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── S3 ── -->
+<div class="wk-sep"><span class="wk-sep-lbl">Semaine 3</span><span class="wk-sep-ph" style="background:rgba(224,46,46,0.1);color:var(--vincent);border:1px solid rgba(224,46,46,0.25);">Phase 3 — Émergence du concept</span></div>
+
+<!-- POST 5 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">05</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--vincent);">Vincent S.</div><div class="post-ar">DSI</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 3 — Mardi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Ce qui manque entre la donnée et la décision — pas un outil, autre chose</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p5')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#3a0808,#6e1212);">VS</div><div><div class="li-nm">Vincent S.</div><div class="li-ti">DSI · Systèmes d'information</div><div class="li-tm">Mardi · 🌍</div></div></div>
+      <div class="li-txt" id="p5">Ce dont j'aurais besoin dans mon quotidien de DSI, ce n'est pas d'un outil supplémentaire.
+
+J'en ai suffisamment.
+
+Ce dont j'aurais besoin, c'est de quelque chose qui comprend le contexte de ce qu'on fait, qui maintient ce contexte d'une semaine à l'autre, et qui reste disponible au bon moment — pas seulement lors des réunions de suivi.
+
+<strong>Pas un reporting. Pas un assistant générique. Quelque chose de plus proche d'un coéquipier.</strong>
+
+Spécialisé. Disponible. Cohérent avec ce qui a été décidé.
+
+Je sais que ça ne ressemble pas encore à quelque chose de précis et tangible.
+
+Mais on y travaille sérieusement.
+
+Plus à dire dans les prochains jours.</div>
+      <div class="li-ft"><span>🔥💡👍</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Introduire les attributs fonctionnels d'un équipier sans utiliser le mot ni nommer SEV7N. La curiosité doit venir du lecteur, pas être imposée.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt">"Vous travaillez sur quelque chose ?" en commentaire — signal que la Phase 3 fonctionne. <strong>"Plus à dire dans les prochains jours"</strong> crée une attente tenue par Benoît le jeudi.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">Ne pas écrire "IA" ou "intelligence artificielle". La notion d'équipier doit être comprise fonctionnellement d'abord.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- POST 6 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">06</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--benoit);">Benoît D.</div><div class="post-ar">Dir. général</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 3 — Jeudi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Pourquoi on a choisi le mot "équipier" — SEV7N nommé pour la première fois</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p6')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#061228,#0e2456);">BD</div><div><div class="li-nm">Benoît D.</div><div class="li-ti">Directeur général · SEV7N</div><div class="li-tm">Jeudi · 🌍</div></div></div>
+      <div class="li-txt" id="p6">On a mis du temps à trouver le bon mot pour décrire ce qu'on construit.
+
+"Assistant" — trop passif.
+"Copilote" — trop utilisé, trop vague.
+"Agent" — trop technique, trop éloigné de ce que vivent les équipes.
+
+On a retenu <strong>équipier</strong>.
+
+Un équipier, ce n'est pas un outil qu'on consulte ponctuellement. Ce n'est pas non plus un collaborateur au sens classique.
+
+C'est quelque chose qui partage le contexte de ce qu'on fait, maintient la cohérence d'une semaine à l'autre, et reste disponible au bon moment — dans la fonction pour laquelle il a été pensé.
+
+Avec <strong>SEV7N</strong>, c'est l'approche qu'on développe.
+
+Des équipiers spécialisés par domaine — PMO, Data, DSI — pensés pour les organisations qui ont besoin de cohérence plus que d'un outil supplémentaire.
+
+Ce n'est pas encore lancé officiellement. Mais ça se construit sérieusement.
+
+Si le sujet vous parle, je suis disponible pour un échange.</div>
+      <div class="li-ft"><span>🔥❤️💡</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Nommer SEV7N et le concept d'équipier pour la première fois, sobrement, sans pitch. Le lecteur régulier fait le lien avec les 5 posts précédents — l'effet est fort sans forcer.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt">Mémorisation du mot. Premiers messages privés spontanés. <strong>"Ce n'est pas encore lancé officiellement"</strong> renforce la crédibilité — honnêteté stratégique.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">Ne pas détailler les fonctionnalités. Ne pas ajouter de lien. "Je suis disponible pour un échange" suffit — ne pas allonger ni surcharger le call to action.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ── S4 ── -->
+<div class="wk-sep"><span class="wk-sep-lbl">Semaine 4</span><span class="wk-sep-ph" style="background:rgba(39,168,105,0.1);color:var(--green);border:1px solid rgba(39,168,105,0.3);">Phase 4 — Invitation à l'échange</span></div>
+
+<!-- POST 7 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">07</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--david);">David G.</div><div class="post-ar">Dir. commercial</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 4 — Mardi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Boucler la séquence — invitation directe, sans pitch, pour les organisations qui pilotent vraiment</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p7')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#3e1f00,#7a4010);">DG</div><div><div class="li-nm">David G.</div><div class="li-ti">Directeur commercial &amp; partenaires · SEV7N</div><div class="li-tm">Mardi · 🌍</div></div></div>
+      <div class="li-txt" id="p7">Ces dernières semaines, j'ai publié ici sur des choses que j'observe depuis un moment.
+
+L'écart entre le reporting et la réalité. La fragmentation de l'information. La cohérence qui n'appartient à personne.
+
+Ce n'était pas anodin.
+
+Avec Benoît et Vincent, on construit <strong>SEV7N</strong> — une approche différente du pilotage des organisations, via des équipiers spécialisés par domaine.
+
+On ne cherche pas à tout expliquer maintenant.
+
+On cherche des interlocuteurs qui pilotent des organisations complexes, qui reconnaissent les problèmes qu'on a décrits ce mois-ci, et qui ont envie d'explorer une autre façon de faire.
+
+Si vous vous êtes dit "c'est exactement ce que je vis" en lisant l'un de ces posts — c'est à vous que je parle.
+
+<strong>Un message. Une heure. Pas de pitch. Pas de deck.</strong>
+
+Juste une conversation.</div>
+      <div class="li-ft"><span>🔥❤️💡👍</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Boucler la séquence narrative. "Ce n'était pas anodin" crée un effet de révélation pour les lecteurs qui suivent depuis la S1 — ils se sentent dans la confidence.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt"><strong>"Pas de pitch, pas de deck"</strong> désarme la méfiance commerciale. Les contacts entrants sont déjà pré-qualifiés par les 3 semaines de séquence.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">Ce post ne fonctionne pas sans les 6 précédents. Ne pas le publier seul ou en avance sur la séquence.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- POST 8 -->
+<div class="post-card">
+  <div class="post-hdr">
+    <div class="phc"><div class="phc-lbl">Post</div><div class="post-num">08</div></div>
+    <div class="phc"><div class="phc-lbl">Auteur</div><div class="post-an" style="color:var(--vincent);">Vincent S.</div><div class="post-ar">DSI</div></div>
+    <div class="phc hm"><div class="phc-lbl">Publication</div><div class="post-day">Semaine 4 — Jeudi</div></div>
+    <div class="phc hm"><div class="phc-lbl">Angle</div><p class="post-angle-txt">Invitation DSI-à-DSI — directe, sobre, pair à pair</p></div>
+    <div class="phc"><button class="copy-btn" onclick="copyPost(this,'p8')">Copier le post</button></div>
+  </div>
+  <div class="post-body">
+    <div class="li-mock">
+      <div class="li-hd"><div class="li-av" style="background:linear-gradient(135deg,#3a0808,#6e1212);">VS</div><div><div class="li-nm">Vincent S.</div><div class="li-ti">DSI · SEV7N</div><div class="li-tm">Jeudi · 🌍</div></div></div>
+      <div class="li-txt" id="p8">Ce mois-ci j'ai écrit ici sur ce que je vis — et ce que j'observe autour de moi — dans les organisations qui essaient de faire parler leurs données et de maintenir une cohérence dans leurs décisions.
+
+Pas de théorie. Des observations de terrain.
+
+Avec mes associés, on travaille sur <strong>SEV7N</strong> — une façon concrète d'apporter aux organisations ce qui leur manque réellement : un équipier spécialisé, disponible, qui maintient le contexte d'une décision à l'autre.
+
+Je cherche des DSI qui ont envie d'en parler franchement.
+
+Pas pour valider une roadmap. Pas pour une démo produit.
+
+<strong>Pour comprendre si ce qu'on construit est utile à des gens comme vous, dans des contextes comme les vôtres.</strong>
+
+Si les posts de ce mois-ci vous ont parlé — écrivez-moi.
+
+Un échange direct. Sans intermédiaire. Entre pairs.</div>
+      <div class="li-ft"><span>💡🔥👍</span><span>·</span><span>Réactions &amp; commentaires</span></div>
+    </div>
+    <div class="pi">
+      <div class="pi-b"><div class="pi-lbl">Objectif</div><div class="pi-txt">Ouvrir un canal pair-à-pair avec la cible DSI spécifiquement. Compléter l'invitation de David (mardi) — angle différent, audience partiellement différente.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Ce que ça déclenche</div><div class="pi-txt">Contacts DSI entrants qualifiés. <strong>"Entre pairs"</strong> positionne l'échange à égalité — pas de rapport vendeur/acheteur. Niveau de confiance de départ plus élevé.</div></div>
+      <div class="pi-b"><div class="pi-lbl">Note éditoriale</div><div class="pi-av">"Pas pour valider une roadmap" anticipe et désamorce la méfiance commerciale des DSI. Ne pas le supprimer — c'est précisément ce qui déclenche l'envie de répondre.</div></div>
+    </div>
+  </div>
+</div>
+
+    </div><!-- /posts-tl -->
+  </div>
+</section>
+
+<!-- EFFET CUMULÉ -->
+<section id="effet" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 7</div>
+    <h2>L'effet cumulé des trois voix</h2>
+    <div class="rule"></div>
+    <p class="lead">Ce que la combinaison des trois angles produit chez un lecteur qui suit la séquence depuis le début.</p>
+    <div class="arc">
+      <div class="arc-s"><span class="arc-em">🎯</span><div class="arc-l">Reconnaissance</div><div class="arc-d">Le problème est formulé. Le lecteur se sent compris sans avoir rien demandé.</div></div>
+      <div class="arc-s"><span class="arc-em">🔬</span><div class="arc-l">Compréhension</div><div class="arc-d">Trois angles éclairent le même problème en profondeur, sans répétition.</div></div>
+      <div class="arc-s"><span class="arc-em">💭</span><div class="arc-l">Projection</div><div class="arc-d">Il applique ce qu'il lit à sa propre organisation et commence à imaginer.</div></div>
+      <div class="arc-s"><span class="arc-em">🏗️</span><div class="arc-l">Confiance</div><div class="arc-d">Trois personnes, trois rôles, une cohérence. Il perçoit une équipe sérieuse.</div></div>
+      <div class="arc-s"><span class="arc-em">🔑</span><div class="arc-l">Mémorisation</div><div class="arc-d">"Équipier", "SEV7N", "continuité" — trois mots associés à trois visages.</div></div>
+      <div class="arc-s"><span class="arc-em">✉️</span><div class="arc-l">Contact naturel</div><div class="arc-d">La prise de contact vient de lui. Ce n'est pas une réponse à un pitch.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BÉNÉFICES -->
+<section id="benefices" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 8</div>
+    <h2>Ce que cette stratégie peut déclencher</h2>
+    <div class="rule"></div>
+    <p class="lead">Des bénéfices réels, sans chiffres inventés. Atteignables avec une exécution sérieuse.</p>
+    <div class="ben-grid">
+      <div class="ben"><span class="ben-icon">📡</span><div class="ben-title">Signaux faibles</div><p>Les commentaires et réactions révèlent les messages qui résonnent. Recherche de marché gratuite et qualitative.</p></div>
+      <div class="ben"><span class="ben-icon">💬</span><div class="ben-title">Premiers messages</div><p>Dès la Phase 3, des profils qualifiés prennent contact spontanément. Ce sont les meilleurs contacts — ils ont déjà compris le problème.</p></div>
+      <div class="ben"><span class="ben-icon">🤝</span><div class="ben-title">Échanges qualifiés</div><p>Les conversations ne partent pas de zéro. Le contexte est posé. On gagne du temps sur chaque échange.</p></div>
+      <div class="ben"><span class="ben-icon">🔑</span><div class="ben-title">Mémorisation du mot</div><p>"Équipier" s'installe. Quand la cible cherche une réponse, l'association SEV7N / équipier / pilotage se fait naturellement.</p></div>
+      <div class="ben"><span class="ben-icon">🏗️</span><div class="ben-title">Crédibilité avant lancement</div><p>Certains prospects auront l'impression de vous connaître depuis longtemps quand SEV7N sera officiellement lancé.</p></div>
+      <div class="ben"><span class="ben-icon">🚀</span><div class="ben-title">Pipeline pré-chauffé</div><p>Le lancement ne démarre pas à froid. Il y a déjà des gens qui attendaient que vous soyez prêts.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIGILANCE -->
+<section id="vigilance" class="rv">
+  <div class="wrap">
+    <div class="chip"><span class="chip-dot"></span>Partie 9</div>
+    <h2>Ce qu'il ne faut pas faire</h2>
+    <div class="rule"></div>
+    <p class="lead">Les erreurs qui invalident plusieurs semaines de travail éditorial en un seul post.</p>
+    <div class="vig-grid">
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Publier sans coordination.</strong> Si les trois publient le même jour sur le même sujet, ça ressemble à une campagne artificielle — l'effet inverse est garanti.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Aller trop vite vers la solution.</strong> Parler de SEV7N avant d'avoir installé le problème, c'est pitcher dans le vide. Respecter l'ordre des phases.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Utiliser le ton "startup inspirant".</strong> Pas de "on révolutionne", pas de "l'IA va tout changer". La cible COMEX / DSI / DAF repère ces signaux immédiatement.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Promettre sans tenir.</strong> "Plus à dire bientôt" crée une attente. Si les jours suivants sont silencieux, la crédibilité s'effondre.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Sortir de son territoire.</strong> Si Vincent parle vision organisationnelle ou si David explique l'architecture système, la crédibilité de chacun s'affaiblit.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Ajouter un call to action commercial.</strong> "Demandez une démo", "lien en commentaire" — ces phrases cassent entièrement la logique de teasing construite sur 3 semaines.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Modifier les posts pour les "améliorer".</strong> Les formulations sont calibrées. Lisser, raccourcir ou rendre plus "corporate" risque d'effacer exactement ce qui les rend crédibles.</p></div>
+      <div class="vig"><span class="vig-x">✕</span><p><strong>Ignorer les commentaires significatifs.</strong> Un prospect qui commente sans réponse tire de mauvaises conclusions. Répondre fait partie de la séquence.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCLUSION -->
+<section id="conclusion" class="rv">
+  <div class="wrap">
+    <div class="chip" style="margin-bottom:44px;"><span class="chip-dot"></span>Conclusion</div>
+    <p class="cq">Une prise de parole <em>coordonnée, progressive et différenciée</em> peut faire exister SEV7N avant même son lancement officiel, à condition que chacun parle depuis son vrai rôle.</p>
+    <p class="cs">David observe le terrain. Benoît donne le cadre. Vincent ancre dans l'opérationnel. Ensemble, ils couvrent le problème sous toutes ses dimensions — et construisent, sans le dire, la preuve que SEV7N est une réponse sérieuse à quelque chose de réel.</p>
+    <div class="btns">
+      <button class="btn" onclick="document.getElementById('posts').scrollIntoView({behavior:'smooth'})">Voir les 8 posts →</button>
+      <button class="btn" onclick="document.getElementById('calendrier').scrollIntoView({behavior:'smooth'})">Voir le calendrier →</button>
+      <button class="btn" onclick="document.getElementById('sequence').scrollIntoView({behavior:'smooth'})">Revoir la séquence →</button>
+    </div>
+    <p class="doc-note">SEV7N — Document de travail interne — Usage associés uniquement</p>
+  </div>
+</section>
+
+<script>
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}});},{threshold:0.06});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const bars=document.querySelectorAll('.rv-fill');
+bars.forEach(b=>{b._t=b.style.width;b.style.width='0';});
+const bio=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.style.width=x.target._t;bio.unobserve(x.target);}});},{threshold:0.5});
+bars.forEach(b=>bio.observe(b));
+
+function copyPost(btn,id){
+  const el=document.getElementById(id);
+  if(!el)return;
+  let txt='';
+  el.childNodes.forEach(n=>{
+    if(n.nodeType===3)txt+=n.textContent;
+    else if(n.nodeName==='STRONG')txt+=n.textContent;
+    else if(n.nodeName==='BR')txt+='\n';
+    else txt+=n.textContent;
+  });
+  txt=txt.trim();
+  const done=()=>{btn.textContent='Copié ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copier le post';btn.classList.remove('copied');},2200);};
+  if(navigator.clipboard){navigator.clipboard.writeText(txt).then(done).catch(()=>{fallback(txt);done();});}
+  else{fallback(txt);done();}
+}
+function fallback(t){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();document.execCommand('copy');document.body.removeChild(a);}
+</script>
+</body>
+</html>
